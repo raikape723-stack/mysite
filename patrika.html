@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>चि. आयुष & चि.सौ.का. सारिका | विवाह</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sky: #5fb4dc;
+    --sky-light: #a8dcf0;
+    --sky-pale: #e3f6fc;
+    --sky-deep: #1f6f9c;
+    --navy: #0d3b54;
+    --gold: #e8b65e;
+    --gold-light: #f7d896;
+    --coral: #ff8c7a;
+    --cream: #fffdf8;
+    --white: #ffffff;
+    --text-dark: #123247;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    background: linear-gradient(180deg, var(--sky-pale) 0%, var(--cream) 100%);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── PARTICLES ── */
+  #particles {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: float-up linear infinite;
+  }
+  @keyframes float-up {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 60px 20px;
+    background: linear-gradient(160deg, #cdeefb 0%, #8fcde9 35%, var(--sky) 70%, var(--sky-deep) 100%);
+    overflow: hidden;
+  }
+
+  .hero-ornament {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(255,255,255,0.5) 0%, transparent 35%),
+      radial-gradient(circle at 88% 78%, rgba(232,182,94,0.25) 0%, transparent 40%),
+      radial-gradient(circle at 75% 15%, rgba(255,255,255,0.35) 0%, transparent 30%);
+    pointer-events: none;
+  }
+
+  /* floating clouds */
+  .cloud {
+    position: absolute;
+    background: rgba(255,255,255,0.55);
+    border-radius: 100px;
+    filter: blur(2px);
+    animation: drift linear infinite;
+  }
+  @keyframes drift {
+    from { transform: translateX(-120vw); }
+    to   { transform: translateX(120vw); }
+  }
+
+  .jain-symbol {
+    width: 80px; height: 80px;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 36px;
+    position: relative;
+    animation: pulse-glow 3s ease-in-out infinite;
+    background: rgba(255,255,255,0.35);
+    color: var(--sky-deep);
+    backdrop-filter: blur(4px);
+  }
+  .jain-symbol::before {
+    content: '';
+    position: absolute; inset: -8px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    animation: spin-slow 20s linear infinite;
+  }
+  .jain-symbol::after {
+    content: '';
+    position: absolute; inset: -16px;
+    border: 1px dashed rgba(232,182,94,0.4);
+    border-radius: 50%;
+    animation: spin-slow 30s linear infinite reverse;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+    50% { box-shadow: 0 0 40px rgba(255,255,255,0.7), 0 0 80px rgba(232,182,94,0.3); }
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  .hero-blessing {
+    font-size: 13px; letter-spacing: 2px;
+    color: var(--navy);
+    margin-bottom: 8px;
+    opacity: 0; animation: fade-in 1s ease 0.3s forwards;
+  }
+  .hero-mangal {
+    font-size: 14px; color: rgba(13,59,84,0.7);
+    margin-bottom: 40px; line-height: 1.8;
+    opacity: 0; animation: fade-in 1s ease 0.6s forwards;
+  }
+
+  .hero-divider {
+    width: 200px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px auto;
+  }
+  .hero-divider-sm {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 12px auto;
+  }
+
+  .couple-names {
+    opacity: 0; animation: slide-up 1s ease 0.9s forwards;
+  }
+  .name-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(16px, 4vw, 30px); flex-wrap: wrap;
+  }
+  .groom-name, .bride-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 9vw, 84px);
+    font-weight: 700;
+    line-height: 1.5;
+    padding: 0.15em 0.05em 0.25em;
+    position: relative;
+  }
+  .groom-name {
+    background: linear-gradient(135deg, var(--navy), var(--sky-deep), var(--sky));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bride-name {
+    background: linear-gradient(135deg, var(--coral), var(--gold), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .ampersand {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 60px;
+    color: var(--white); opacity: 0.85;
+    margin-top: 10px;
+    text-shadow: 0 2px 10px rgba(13,59,84,0.2);
+  }
+
+  .hero-subtitle {
+    margin-top: 20px;
+    font-size: 15px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--navy);
+    opacity: 0; animation: fade-in 1s ease 1.4s forwards;
+  }
+  .hero-date {
+    margin-top: 30px;
+    opacity: 0; animation: fade-in 1s ease 1.7s forwards;
+  }
+  .date-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 4vw, 32px);
+    color: var(--navy);
+    letter-spacing: 1px;
+  }
+  .date-detail {
+    font-size: 13px; color: rgba(13,59,84,0.6);
+    margin-top: 6px; letter-spacing: 1px;
+  }
+
+  .scroll-cue {
+    position: absolute; bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    opacity: 0; animation: fade-in 1s ease 2.2s forwards;
+  }
+  .scroll-cue span { font-size: 11px; letter-spacing: 2px; color: rgba(13,59,84,0.5); }
+  .scroll-arrow {
+    width: 20px; height: 20px;
+    border-right: 1px solid var(--navy);
+    border-bottom: 1px solid var(--navy);
+    transform: rotate(45deg);
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%, 100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(5px); } }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative; z-index: 1;
+    padding: 80px 20px;
+  }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+
+  .section-label {
+    text-align: center;
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--coral);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 48px);
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  /* ── FAMILY ── */
+  #family { background: linear-gradient(180deg, var(--sky-pale) 0%, var(--cream) 100%); }
+
+  .families-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 40px; align-items: start;
+    margin-top: 50px;
+  }
+  @media (max-width: 640px) {
+    .families-grid { grid-template-columns: 1fr; }
+    .families-divider { display: none; }
+  }
+
+  .family-card {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(95,180,220,0.25);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 24px rgba(31,111,156,0.06);
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+  .family-card:hover {
+    border-color: rgba(232,182,94,0.5);
+    box-shadow: 0 12px 40px rgba(31,111,156,0.12);
+    transform: translateY(-4px);
+  }
+  .family-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--sky-deep);
+    margin-bottom: 12px;
+  }
+  .family-card-tag {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--coral); font-weight: 600; margin-bottom: 20px;
+  }
+  .family-detail { font-size: 14px; color: var(--navy); line-height: 1.9; opacity: 0.85; }
+  .family-detail strong { color: var(--sky-deep); font-weight: 600; }
+
+  .families-divider {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    padding-top: 60px;
+  }
+  .fd-line { width: 1px; height: 60px; background: linear-gradient(180deg, transparent, var(--gold), transparent); }
+  .fd-diamond {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px rgba(232,182,94,0.5);
+  }
+
+  /* ── COUNTDOWN ── */
+  #countdown {
+    background: linear-gradient(135deg, var(--sky-deep) 0%, var(--navy) 100%);
+    border-top: 1px solid rgba(232,182,94,0.2);
+    border-bottom: 1px solid rgba(232,182,94,0.2);
+    color: var(--cream);
+  }
+  #countdown .section-label, #countdown .section-title { color: var(--gold-light); }
+  .countdown-grid {
+    display: flex; justify-content: center;
+    gap: clamp(20px, 5vw, 60px);
+    margin-top: 40px; flex-wrap: wrap;
+  }
+  .countdown-unit {
+    text-align: center; min-width: 80px;
+  }
+  .countdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 72px);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--sky-light), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  .countdown-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(247,216,150,0.7); margin-top: 8px;
+  }
+  .countdown-sep {
+    font-size: 48px; color: var(--gold-light);
+    opacity: 0.4; line-height: 1;
+    padding-top: 4px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ── EVENTS ── */
+  #events { background: linear-gradient(180deg, var(--cream) 0%, var(--sky-pale) 100%); }
+
+
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, var(--sky), var(--sky-deep));
+    color: var(--white);
+    font-weight: 600; font-size: 14px;
+    border-radius: 50px; text-decoration: none;
+    box-shadow: 0 4px 16px rgba(31,111,156,0.3);
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+  .map-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(31,111,156,0.4); }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    margin-top: 60px;
+    padding: 20px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, var(--sky), var(--gold) 50%, var(--sky));
+    opacity: 0.4;
+  }
+  .timeline-item {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 36px;
+    opacity: 0;
+  }
+  .timeline-item.tl-left { justify-content: flex-end; }
+  .timeline-item.tl-right { justify-content: flex-start; }
+
+  .timeline-item.tl-left .timeline-card {
+    transform: translateX(-80px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.3,1);
+  }
+  .timeline-item.tl-right .timeline-card {
+    transform: translateX(80px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.3,1);
+  }
+  .timeline-item.visible { opacity: 1; }
+  .timeline-item.visible .timeline-card { transform: translateX(0); }
+
+  .timeline-card {
+    width: calc(50% - 40px);
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(95,180,220,0.25);
+    border-radius: 16px; padding: 24px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 24px rgba(31,111,156,0.06);
+    position: relative;
+    transition-delay: inherit;
+  }
+  .timeline-card:hover {
+    box-shadow: 0 12px 40px rgba(31,111,156,0.15), 0 0 0 1px rgba(232,182,94,0.2);
+    border-color: rgba(232,182,94,0.5);
+  }
+  .timeline-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(90deg, var(--sky), var(--gold));
+  }
+
+  /* connector arms to spine */
+  .timeline-item.tl-left .timeline-card::after,
+  .timeline-item.tl-right .timeline-card::after {
+    content: '';
+    position: absolute; top: 50%;
+    width: 40px; height: 2px;
+    background: linear-gradient(90deg, rgba(95,180,220,0.4), rgba(232,182,94,0.5));
+    transform: translateY(-50%);
+  }
+  .timeline-item.tl-left .timeline-card::after { right: -40px; }
+  .timeline-item.tl-right .timeline-card::after {
+    left: -40px;
+    background: linear-gradient(90deg, rgba(232,182,94,0.5), rgba(95,180,220,0.4));
+  }
+
+  /* node on the spine */
+  .timeline-node {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 3px rgba(232,182,94,0.3);
+    z-index: 2;
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1) 0.3s;
+  }
+  .timeline-item.visible .timeline-node { transform: translate(-50%, -50%) scale(1); }
+
+  .timeline-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, rgba(95,180,220,0.15), rgba(232,182,94,0.15));
+    border: 1px solid rgba(95,180,220,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 14px;
+  }
+  .tl-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--sky-deep);
+    margin-bottom: 8px;
+  }
+  .tl-day {
+    font-size: 12px; letter-spacing: 1px;
+    color: rgba(18,50,71,0.5); margin-bottom: 4px;
+  }
+  .tl-time {
+    font-size: 22px; font-weight: 600;
+    color: var(--navy); margin-bottom: 6px;
+  }
+  .tl-venue {
+    font-size: 13px; color: rgba(18,50,71,0.6); line-height: 1.5;
+  }
+
+  /* main / highlight item */
+  .timeline-item.tl-main {
+    justify-content: center;
+  }
+  .timeline-item.tl-main .timeline-card {
+    width: min(560px, calc(100% - 80px));
+    transform: translateY(40px);
+    text-align: center;
+    background: linear-gradient(135deg, rgba(232,182,94,0.18) 0%, rgba(95,180,220,0.2) 100%);
+    border-color: rgba(232,182,94,0.45);
+  }
+  .timeline-item.tl-main .timeline-card::after { display: none; }
+  .timeline-item.tl-main.visible .timeline-card { transform: translateY(0); }
+  .timeline-item.tl-main .timeline-card { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.3,1); }
+
+  .main-event-badge {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--sky-deep); font-weight: 600; margin-bottom: 8px;
+  }
+  .main-event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 40px);
+    color: var(--navy); margin-bottom: 12px;
+  }
+  .main-event-time {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 700; color: var(--sky-deep);
+    font-family: 'Playfair Display', serif;
+  }
+  .main-event-date {
+    font-size: 16px; color: var(--coral); margin-top: 4px; font-weight: 600;
+  }
+
+  @media (max-width: 720px) {
+    .timeline::before { left: 24px; }
+    .timeline-item, .timeline-item.tl-left, .timeline-item.tl-right { justify-content: flex-start; }
+    .timeline-card { width: 100%; margin-left: 56px; }
+    .timeline-item.tl-left .timeline-card,
+    .timeline-item.tl-right .timeline-card {
+      transform: translateX(40px);
+    }
+    .timeline-item.tl-left .timeline-card::after,
+    .timeline-item.tl-right .timeline-card::after {
+      left: -40px; right: auto;
+      background: linear-gradient(90deg, rgba(232,182,94,0.5), rgba(95,180,220,0.4));
+    }
+    .timeline-node { left: 24px; }
+    .timeline-item.tl-main .timeline-card { width: 100%; margin-left: 56px; }
+  }
+
+  /* ── FAMILY NAMES ── */
+  #guests { background: linear-gradient(180deg, var(--sky-pale) 0%, var(--cream) 100%); }
+
+  .names-block { margin-bottom: 48px; }
+  .names-block-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--sky-deep);
+    margin-bottom: 20px; text-align: center;
+  }
+  .names-cloud {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  }
+  .name-chip {
+    padding: 7px 16px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(95,180,220,0.25);
+    border-radius: 50px;
+    font-size: 13px; color: var(--navy);
+    transition: all 0.2s;
+  }
+  .name-chip:hover {
+    background: linear-gradient(135deg, rgba(95,180,220,0.15), rgba(232,182,94,0.15));
+    border-color: rgba(232,182,94,0.5);
+    color: var(--sky-deep);
+    transform: translateY(-2px);
+  }
+
+  /* ── IN MEMORY ── */
+  #memory { background: linear-gradient(180deg, var(--cream) 0%, #f0f8fc 100%); }
+  .memory-grid {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+    margin-top: 40px;
+  }
+  .memory-item {
+    text-align: center;
+    padding: 20px 28px;
+    border-top: 2px solid var(--gold-light);
+    min-width: 200px;
+  }
+  .memory-name {
+    font-size: 15px; color: var(--navy); line-height: 1.6;
+  }
+  .memory-icon { font-size: 22px; margin-bottom: 8px; opacity: 0.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--sky-deep) 100%);
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--cream);
+  }
+  .footer-names {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 4vw, 32px);
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+  .footer-address {
+    font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .footer-phone { font-size: 14px; color: var(--sky-light); }
+  .footer-blessing {
+    margin-top: 30px;
+    font-size: 13px; color: rgba(247,216,150,0.6);
+    letter-spacing: 1px;
+  }
+  footer .jain-symbol {
+    border-color: var(--gold-light);
+    background: rgba(255,255,255,0.08);
+    color: var(--gold-light);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.3s, backdrop-filter 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(95,180,220,0.15);
+    box-shadow: 0 2px 20px rgba(31,111,156,0.06);
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--sky-deep);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--navy); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sky-deep); }
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* ── GOLD HORIZONTAL RULE ── */
+  .gold-rule {
+    display: flex; align-items: center; gap: 16px;
+    margin: 20px auto; max-width: 300px;
+  }
+  .gold-rule::before, .gold-rule::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .gold-rule::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .gold-rule-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fade-in { to { opacity: 1; } }
+  @keyframes slide-up { to { opacity: 1; transform: translateY(0); } }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── ORNAMENTAL CORNERS ── */
+  .corner-ornament {
+    position: absolute; width: 60px; height: 60px;
+    opacity: 0.4;
+  }
+  .corner-ornament svg { fill: none; stroke: var(--white); stroke-width: 1.5; }
+  .corner-tl { top: 20px; left: 20px; }
+  .corner-tr { top: 20px; right: 20px; transform: scaleX(-1); }
+  .corner-bl { bottom: 20px; left: 20px; transform: scaleY(-1); }
+  .corner-br { bottom: 20px; right: 20px; transform: scale(-1); }
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- Nav -->
+<nav id="nav">
+  <a href="#hero" class="nav-brand">आयुष ♦ सारिका</a>
+  <ul class="nav-links">
+    <li><a href="#family">परिवार</a></li>
+    <li><a href="#events">कार्यक्रम</a></li>
+    <li><a href="#guests">निमंत्रक</a></li>
+    <li><a href="#memory">पुण्यस्मरण</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-ornament"></div>
+  <div class="cloud" style="width:180px; height:50px; top:12%; animation-duration: 60s;"></div>
+  <div class="cloud" style="width:120px; height:35px; top:25%; animation-duration: 80s; animation-delay: -20s;"></div>
+  <div class="cloud" style="width:220px; height:60px; top:65%; animation-duration: 100s; animation-delay: -40s;"></div>
+
+  <!-- Corner ornaments -->
+  <div class="corner-ornament corner-tl">
+    <svg viewBox="0 0 60 60"><path d="M5 5 L5 55 M5 5 L55 5 M5 20 Q20 5 35 5 M5 35 Q5 20 20 5"/></svg>
+  </div>
+  <div class="corner-ornament corner-tr">
+    <svg viewBox="0 0 60 60"><path d="M5 5 L5 55 M5 5 L55 5 M5 20 Q20 5 35 5 M5 35 Q5 20 20 5"/></svg>
+  </div>
+  <div class="corner-ornament corner-bl">
+    <svg viewBox="0 0 60 60"><path d="M5 5 L5 55 M5 5 L55 5 M5 20 Q20 5 35 5 M5 35 Q5 20 20 5"/></svg>
+  </div>
+  <div class="corner-ornament corner-br">
+    <svg viewBox="0 0 60 60"><path d="M5 5 L5 55 M5 5 L55 5 M5 20 Q20 5 35 5 M5 35 Q5 20 20 5"/></svg>
+  </div>
+
+  <div class="jain-symbol">☸</div>
+
+  <p class="hero-blessing">|| श्री चिंतामणी पार्श्वनाथाय नमः ||</p>
+  <p class="hero-mangal">
+    मंगलम भगवान विरो मंगलम गौतमो गणी<br>
+    मंगलम कुंद कुंदध्यो जैन धर्मोस्तु मंगलम
+  </p>
+
+  <div class="hero-divider"></div>
+
+  <div class="couple-names">
+    <div class="name-row">
+      <div class="groom-name">आयुष</div>
+      <div class="ampersand">&</div>
+      <div class="bride-name">सारिका</div>
+    </div>
+  </div>
+
+  <div class="hero-divider-sm"></div>
+
+  <p class="hero-subtitle">मंगल परिणय</p>
+
+  <div class="hero-date">
+    <div class="date-big">गुरुवार, ९ जुलाई २०२६</div>
+    <div class="date-detail">मिती निज जेष्ठ कु नवमी · शके १९४८ · दौपहार १२:४४ बजे</div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>नीचे देखें</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ── COUNTDOWN ── -->
+<section id="countdown">
+  <div class="section-inner">
+    <p class="section-label reveal">शुभ मुहूर्त तक</p>
+    <h2 class="section-title reveal">काउंटडाउन</h2>
+    <div class="gold-rule reveal"><div class="gold-rule-diamond"></div></div>
+    <div class="countdown-grid reveal">
+      <div class="countdown-unit">
+        <div class="countdown-num" id="cd-days">--</div>
+        <div class="countdown-label">दिन</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit">
+        <div class="countdown-num" id="cd-hours">--</div>
+        <div class="countdown-label">घंटे</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit">
+        <div class="countdown-num" id="cd-mins">--</div>
+        <div class="countdown-label">मिनट</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit">
+        <div class="countdown-num" id="cd-secs">--</div>
+        <div class="countdown-label">सेकंड</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAMILY ── -->
+<section id="family">
+  <div class="section-inner">
+    <p class="section-label reveal">दो परिवार, एक बंधन</p>
+    <h2 class="section-title reveal">परिवार परिचय</h2>
+    <div class="gold-rule reveal"><div class="gold-rule-diamond"></div></div>
+
+    <div class="families-grid">
+      <!-- Groom -->
+      <div class="family-card reveal">
+        <div class="family-card-name">चि. आयुष</div>
+        <div class="family-card-tag">वर पक्ष · पारोला</div>
+        <div class="hero-divider-sm" style="margin: 12px auto;"></div>
+        <div class="family-detail">
+          <p>स्व <strong>छोटूलाल रमणलाल जैन</strong> के सुपौत्र</p><br>
+          <p><strong>सौ. माधुरी – अतुल छोटूलाल जैन</strong></p>
+          <p>पारोला निवासी के जेष्ठ सुपुत्र</p>
+        </div>
+      </div>
+
+      <div class="families-divider">
+        <div class="fd-line"></div>
+        <div class="fd-diamond"></div>
+        <div class="fd-line"></div>
+      </div>
+
+      <!-- Bride -->
+      <div class="family-card reveal">
+        <div class="family-card-name">चि.सौ.का. सारिका</div>
+        <div class="family-card-tag">वधू पक्ष · दहिगांव</div>
+        <div class="hero-divider-sm" style="margin: 12px auto;"></div>
+        <div class="family-detail">
+          <p>स्व <strong>वालचंद छगनलाल जैन</strong> की सुपौत्री</p><br>
+          <p><strong>सौ. साधना – नितीन वालचंद जैन</strong></p>
+          <p>दहिगांव निवासी की सुपुत्री</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EVENTS ── -->
+<section id="events">
+  <div class="section-inner">
+    <p class="section-label reveal">शगुन के पल</p>
+    <h2 class="section-title reveal">विवाह कार्यक्रम</h2>
+    <div class="gold-rule reveal"><div class="gold-rule-diamond"></div></div>
+
+    <div class="timeline">
+
+      <!-- 1: left -->
+      <div class="timeline-item tl-left">
+        <div class="timeline-card">
+          <div class="timeline-icon">🌙</div>
+          <div class="tl-name">प्रस्ताना</div>
+          <div class="tl-day">मंगलवार · ७ जुलाई २०२६</div>
+          <div class="tl-time">शाम ८:०० बजे</div>
+          <div class="tl-venue">निजी निवास, पारोला</div>
+        </div>
+        <div class="timeline-node"></div>
+      </div>
+
+      <!-- 2: right -->
+      <div class="timeline-item tl-right">
+        <div class="timeline-card">
+          <div class="timeline-icon">💍</div>
+          <div class="tl-name">सगाई</div>
+          <div class="tl-day">बुधवार · ८ जुलाई २०२६</div>
+          <div class="tl-time">सुबह ११:०० बजे</div>
+          <div class="tl-venue">पंकज हॉल, पारोला</div>
+        </div>
+        <div class="timeline-node"></div>
+      </div>
+
+      <!-- 3: left -->
+      <div class="timeline-item tl-left">
+        <div class="timeline-card">
+          <div class="timeline-icon">🌿</div>
+          <div class="tl-name">रासपुजन एवं हरिद्रालेपन</div>
+          <div class="tl-day">बुधवार · ८ जुलाई २०२६</div>
+          <div class="tl-time">दोपहर ३:३० बजे</div>
+          <div class="tl-venue">पंकज हॉल, पारोला</div>
+        </div>
+        <div class="timeline-node"></div>
+      </div>
+
+      <!-- 4: right -->
+      <div class="timeline-item tl-right">
+        <div class="timeline-card">
+          <div class="timeline-icon">🎶</div>
+          <div class="tl-name">संगीत संध्या</div>
+          <div class="tl-day">बुधवार · ८ जुलाई २०२६</div>
+          <div class="tl-time">शाम ८:०० बजे</div>
+          <div class="tl-venue">पंकज हॉल, पारोला</div>
+        </div>
+        <div class="timeline-node"></div>
+      </div>
+
+      <!-- 5: left -->
+      <div class="timeline-item tl-left">
+        <div class="timeline-card">
+          <div class="timeline-icon">👘</div>
+          <div class="tl-name">वस्त्र अलंकार</div>
+          <div class="tl-day">गुरुवार · ९ जुलाई २०२६</div>
+          <div class="tl-time">सुबह १०:०० बजे</div>
+          <div class="tl-venue">पंकज हॉल, पारोला</div>
+        </div>
+        <div class="timeline-node"></div>
+      </div>
+
+      <!-- 6: main highlight -->
+      <div class="timeline-item tl-main">
+        <div class="timeline-card">
+          <div class="main-event-badge">✦ मुख्य विवाह समारोह</div>
+          <div class="main-event-title">हस्त मिलन</div>
+          <div class="main-event-time">१२:४४ बजे</div>
+          <div class="main-event-date">गुरुवार, ९ जुलाई २०२६</div>
+          <div class="tl-venue" style="margin-top:10px; font-size:15px;">
+            📍 पंकज बँक्वेट हॉल, अमळनेर रोड, पारोला
+          </div>
+          <a href="https://www.google.com/maps/place/Pankaj+Banquet+Hall/@20.8863266,75.1103059,17z/data=!3m1!4b1!4m6!3m5!1s0x3bd9373c1e322749:0xf1357bb07c6834f2!8m2!3d20.8863266!4d75.1128808!16s%2Fg%2F11yl3xyjl0?entry=ttu&g_ep=EgoyMDI2MDYwMy4xIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-btn">
+            🗺 मार्ग देखें
+          </a>
+        </div>
+        <div class="timeline-node"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── GUESTS / INVITEES ── -->
+<section id="guests">
+  <div class="section-inner">
+    <p class="section-label reveal">आपके दर्शनाभिलाषी</p>
+    <h2 class="section-title reveal">निमंत्रक परिवार</h2>
+    <div class="gold-rule reveal"><div class="gold-rule-diamond"></div></div>
+
+    <div class="names-block reveal" style="margin-top: 50px;">
+      <div class="names-block-title">🌸 निमंत्रक</div>
+      <div class="names-cloud">
+        <span class="name-chip">श्रीमती शकुंतलाबेन छोटूलाल जैन</span>
+        <span class="name-chip">सौ. माधुरी – अतुल छोटूलाल जैन</span>
+        <span class="name-chip">सौ. दिपाली अजित छोटूलाल जैन</span>
+      </div>
+    </div>
+
+    <div class="names-block reveal">
+      <div class="names-block-title">🙏 आशीर्वाद देने वाले</div>
+      <div class="names-cloud">
+        <span class="name-chip">श्रीमती शकुंतलाबेन छोटूलाल जैन</span>
+        <span class="name-chip">सौ. अलकाबेन उमेशचंद्र रमणलालजी जैन</span>
+        <span class="name-chip">सौ. कल्पनाबेन प्रदिपकुमार रमणलालजी जैन</span>
+        <span class="name-chip">सौ. क्षमाबेन – शरद गटुलालजी जैन</span>
+        <span class="name-chip">सौ. माधुरीबेन – अतुल छोटुलालजी जैन</span>
+        <span class="name-chip">सौ. रेशमाबेन – अभिषिक्त नटवरलाल जैन</span>
+        <span class="name-chip">सौ. सोनालीबेन – विपुल विजयकुमार जैन</span>
+        <span class="name-chip">सौ. श्रद्धाबेन – मयुर भरत जैन</span>
+        <span class="name-chip">श्रीमती प्रमिलाबेन गटुलाल जैन</span>
+        <span class="name-chip">सौ. रेखाबेन नटवरलाल रमणलालजी जैन</span>
+        <span class="name-chip">श्रीमती मंगलाबेन विजयकुमार जैन</span>
+        <span class="name-chip">सौ. सुमित्राबेन – भरत गटूलालजी जैन</span>
+        <span class="name-chip">सौ. मनिषाबेन – शेखर गटूलालजी जैन</span>
+        <span class="name-chip">सौ. दिपालीबेन – अजित छोटुलालजी जैन</span>
+        <span class="name-chip">सौ. माधुरीबेन – परेश उमेशचंद्र जैन</span>
+        <span class="name-chip">सौ. रोशनीबेन – पंकज उमेशचंद्र जैन</span>
+      </div>
+    </div>
+
+    <div class="names-block reveal">
+      <div class="names-block-title">✨ स्वागतोत्सुक</div>
+      <div class="names-cloud">
+        <span class="name-chip">सौ. साधना अनिल जैन</span>
+        <span class="name-chip">सौ. ममता जितेंद्र जैन</span>
+        <span class="name-chip">सौ. मिनल प्रितम गांधी</span>
+        <span class="name-chip">सौ. दीक्षा अक्षय जैन</span>
+        <span class="name-chip">सौ. नेहा केतन जैन</span>
+        <span class="name-chip">सौ. मोनाली गौरांग जैन</span>
+        <span class="name-chip">सौ. कोनिका कुणाल जैन</span>
+        <span class="name-chip">सौ. आरती सागर जैन</span>
+        <span class="name-chip">सौ. वृषाली स्वप्निल पाटनी</span>
+        <span class="name-chip">सौ. प्रियंका अलोककुमार जैन</span>
+        <span class="name-chip">सौ. सोनल जिनानंद जैन</span>
+        <span class="name-chip">सौ. साक्षी बिपीन जैन</span>
+        <span class="name-chip">कु. राजुल सागर जैन</span>
+        <span class="name-chip">कु. प्रेक्षा अजित जैन</span>
+      </div>
+    </div>
+
+    <div class="names-block reveal">
+      <div class="names-block-title">⚙️ कार्यवाहक</div>
+      <div class="names-cloud">
+        <span class="name-chip">श्री सुभाष शांतीलाल जैन</span>
+        <span class="name-chip">श्री पंकज उमेशचंद्र जैन</span>
+        <span class="name-chip">श्री रुपम अनिल जैन</span>
+        <span class="name-chip">श्री दर्शन सुभाष जैन</span>
+        <span class="name-chip">श्री हर्षल सुभाष जैन</span>
+        <span class="name-chip">चि. ऋषभ मुकेश शहा</span>
+        <span class="name-chip">चि. जय अतुल जैन</span>
+        <span class="name-chip">चि. स्वयं सागर जैन</span>
+        <span class="name-chip">चि. निरव अतुल जैन</span>
+        <span class="name-chip">चि. प्रणव अजित जैन</span>
+        <span class="name-chip">चि. प्रीत मनोज शहा</span>
+      </div>
+    </div>
+
+    <div class="names-block reveal">
+      <div class="names-block-title">🎊 हमारे भाई की शादी में ज़रूर पधारें</div>
+      <div class="names-cloud">
+        <span class="name-chip">चि. उज्वल</span>
+        <span class="name-chip">चि. प्रतिक</span>
+        <span class="name-chip">चि. कुशल</span>
+        <span class="name-chip">चि. सन्मय</span>
+        <span class="name-chip">चि. अर्णव</span>
+        <span class="name-chip">चि. जित</span>
+        <span class="name-chip">चि. आर्यन</span>
+        <span class="name-chip">स्वर्ण सिया</span>
+        <span class="name-chip">खुशी</span>
+      </div>
+      <div class="names-cloud" style="margin-top: 12px;">
+        <span style="font-size:12px; color: rgba(229,185,106,0.5); text-align:center; width:100%; display:block; margin-bottom:8px;">छोटे निमंत्रक</span>
+        <span class="name-chip">चि. काव्य</span>
+        <span class="name-chip">चि. लव</span>
+        <span class="name-chip">चि. श्रेयांश</span>
+        <span class="name-chip">चि. दिव्यम</span>
+        <span class="name-chip">चि. श्रावि</span>
+        <span class="name-chip">चि. वीरा</span>
+      </div>
+    </div>
+
+    <div class="names-block reveal">
+      <div class="names-block-title">🌺 मामेरा</div>
+      <div class="names-cloud">
+        <span class="name-chip">सौ विद्या मुकेश जयंतीलाल शहा</span>
+        <span class="name-chip">सौ अर्चना मनोज जयंतीलाल शहा</span>
+        <span class="name-chip">श्री भूषण गटुलाल जैन</span>
+        <span class="name-chip">सौ माधवी रोशन गटुलाल जैन</span>
+        <span class="name-chip">सौ मनीषा सुदर्शन गटुलाल जैन</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── IN MEMORY ── -->
+<section id="memory">
+  <div class="section-inner">
+    <p class="section-label reveal">श्रद्धांजलि</p>
+    <h2 class="section-title reveal">पुण्यस्मरण</h2>
+    <div class="gold-rule reveal"><div class="gold-rule-diamond"></div></div>
+    <p class="reveal" style="text-align:center; color: rgba(253,246,232,0.5); font-size:13px; margin-top:16px;">जो हमारे बीच नहीं हैं, पर सदा हृदय में विराजमान हैं</p>
+
+    <div class="memory-grid reveal">
+      <div class="memory-item">
+        <div class="memory-icon">🕯</div>
+        <div class="memory-name">स्व. रमणलाल तानाजीसा जैन</div>
+      </div>
+      <div class="memory-item">
+        <div class="memory-icon">🕯</div>
+        <div class="memory-name">स्व.सौ. बिजकोरबाई रमणलाल जैन</div>
+      </div>
+      <div class="memory-item">
+        <div class="memory-icon">🕯</div>
+        <div class="memory-name">स्व. छोटूलाल रमणलालजी जैन</div>
+      </div>
+      <div class="memory-item">
+        <div class="memory-icon">🕯</div>
+        <div class="memory-name">स्व. गटूलाल रमणलालजी जैन</div>
+      </div>
+      <div class="memory-item">
+        <div class="memory-icon">🕯</div>
+        <div class="memory-name">स्व. विजय रमणलालजी जैन</div>
+      </div>
+      <div class="memory-item">
+        <div class="memory-icon">🕯</div>
+        <div class="memory-name">स्व. जयंतीलाल रायचंद शहा</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;" class="reveal">
+      <div style="font-size:12px; letter-spacing:2px; color:var(--coral); font-weight:600; margin-bottom:8px;">मंगल आशीर्वाद</div>
+      <div style="font-family:'Playfair Display',serif; font-size:20px; color:var(--sky-deep);">
+        आर्यिका श्री प्रभावनामती माताजी
+      </div>
+      <div style="margin-top:8px; font-size:14px; color:var(--navy); opacity:0.7;">
+        आशीर्वाद — श्रीमती प्रभावती जयंतीलाल शहा
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="jain-symbol" style="margin-bottom: 20px;">☸</div>
+  <div class="footer-names">आयुष ♦ सारिका</div>
+  <p class="footer-address">रा. पारोला, जि. जलगाव</p>
+  <p class="footer-phone">📞 7387233033 &nbsp;|&nbsp; 9422557716</p>
+
+  <div class="hero-divider" style="margin: 24px auto;"></div>
+
+  <div style="font-size: 13px; color: rgba(229,185,106,0.5);">
+    <div>महावीर हार्डवेअर · दाना बाजार, पारोळा · 7020259454</div>
+    <div style="margin-top:4px;">महावीर डिस्ट्रिब्युटर्स · कजगांव रोड, पारोला · 9422557716</div>
+  </div>
+
+  <p class="footer-blessing">|| जय जिनेंद्र ||</p>
+</footer>
+
+<script>
+// Particles
+const container = document.getElementById('particles');
+for (let i = 0; i < 40; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `
+    left: ${Math.random() * 100}%;
+    width: ${2 + Math.random() * 4}px;
+    height: ${2 + Math.random() * 4}px;
+    animation-duration: ${8 + Math.random() * 12}s;
+    animation-delay: ${Math.random() * 10}s;
+    opacity: ${0.1 + Math.random() * 0.4};
+  `;
+  container.appendChild(p);
+}
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Intersection Observer for reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => {
+        e.target.classList.add('visible');
+      }, e.target.dataset.delay || 0);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.dataset.delay = (i % 4) * 80;
+  observer.observe(el);
+});
+
+// Timeline items staggered alternating reveal
+document.querySelectorAll('.timeline-item').forEach((item) => {
+  const tlObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        tlObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.25 });
+  tlObserver.observe(item);
+});
+
+// Countdown
+function updateCountdown() {
+  const target = new Date('2026-07-09T12:44:00');
+  const now = new Date();
+  let diff = target - now;
+  if (diff < 0) {
+    document.querySelector('.countdown-grid').innerHTML = '<p style="color:var(--gold-light);font-size:24px;font-family:\'Playfair Display\',serif;">शुभ विवाह हो गया! 🎊</p>';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  diff %= 86400000;
+  const h = Math.floor(diff / 3600000);
+  diff %= 3600000;
+  const m = Math.floor(diff / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
